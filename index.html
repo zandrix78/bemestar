@@ -1,0 +1,1707 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bem Estar VN — Boutique de Moda Feminina · Vermelho Novo, MG</title>
+<meta name="description" content="Bem Estar VN — boutique de moda feminina em Vermelho Novo, Minas Gerais. Festa, casual, fitness e acessórios. Atendimento consultivo via WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,450;0,9..144,600;0,9..144,680;1,9..144,400;1,9..144,500&family=Archivo:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#18160f;
+    --ink-soft:#2c2820;
+    --paper:#f7f3e9;
+    --paper-dim:#efe8d7;
+    --line:#ddd2b3;
+    --gold:#b1893f;
+    --gold-bright:#d4af37;
+    --gold-light:#f7e8bd;
+    --terracotta:#993d28;
+    --sage:#4a614d;
+    --radius:16px;
+    --shadow-sm: 0 4px 12px rgba(0,0,0,0.05);
+    --shadow-md: 0 8px 24px rgba(0,0,0,0.08);
+    --shadow-lg: 0 16px 36px rgba(0,0,0,0.12);
+  }
+  
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: 'Archivo', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+    padding-bottom: 70px; /* Espaço para a barra inferior no mobile */
+  }
+
+  @media (min-width: 769px) {
+    body { padding-bottom: 0; }
+  }
+
+  /* Animações Scroll Reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .delay-1 { transition-delay: 0.15s; }
+  .delay-2 { transition-delay: 0.3s; }
+  .delay-3 { transition-delay: 0.45s; }
+
+  /* Header Navigation */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(247, 243, 233, 0.94);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+    transition: all 0.3s ease;
+  }
+  
+  .nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo {
+    font-family: 'Fraunces', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: transform 0.3s ease;
+  }
+
+  .logo span {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--ink-soft);
+    font-weight: 500;
+    font-size: 0.95rem;
+    position: relative;
+    transition: color 0.3s ease;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--gold);
+    transition: width 0.3s ease;
+  }
+
+  .nav-links a:hover::after, .nav-links a.active::after {
+    width: 100%;
+  }
+
+  .nav-links a:hover, .nav-links a.active {
+    color: var(--gold);
+  }
+
+  .btn-wa {
+    background-color: var(--ink);
+    color: var(--paper);
+    padding: 0.65rem 1.4rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .btn-wa:hover {
+    background-color: var(--gold);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(177, 137, 63, 0.35);
+  }
+
+  /* Menu Hambúrguer Mobile */
+  .mobile-menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--ink);
+    font-size: 1.6rem;
+    cursor: pointer;
+    padding: 0.4rem;
+    border-radius: 8px;
+  }
+
+  .mobile-nav {
+    display: none;
+    position: fixed;
+    top: 68px;
+    left: 0;
+    width: 100%;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-md);
+    z-index: 99;
+  }
+
+  .mobile-nav.open {
+    display: block;
+    animation: fadeInSlideDown 0.3s ease-out;
+  }
+
+  .mobile-nav-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  .mobile-nav-links a {
+    text-decoration: none;
+    color: var(--ink);
+    font-size: 1.1rem;
+    font-weight: 600;
+    display: block;
+  }
+
+  /* Hero Section */
+  .hero-section {
+    position: relative;
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: #ffffff;
+    text-align: center;
+    padding: 4rem 1.2rem;
+    background-color: #12100d;
+  }
+
+  .hero-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    z-index: 1;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+    opacity: 0.72;
+  }
+
+  .hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, rgba(18, 16, 13, 0.35) 0%, rgba(18, 16, 13, 0.85) 100%);
+    z-index: 2;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 3;
+    max-width: 860px;
+    width: 100%;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 1.2rem;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 50px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    color: #fff;
+  }
+
+  .hero-badge .pulse-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #22c55e;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #22c55e;
+    animation: pulse 1.8s infinite;
+  }
+
+  .hero-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2.2rem, 7vw, 4.8rem);
+    line-height: 1.15;
+    font-weight: 600;
+    margin-bottom: 1.2rem;
+    text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  }
+
+  .hero-title .text-gold {
+    background: linear-gradient(120deg, #fff 0%, var(--gold-bright) 40%, #fff 70%, var(--gold-bright) 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shine 4s linear infinite;
+  }
+
+  .typewriter-word {
+    border-bottom: 3px solid var(--gold-bright);
+    color: var(--gold-bright);
+    display: inline-block;
+    min-width: 180px;
+    text-align: center;
+  }
+
+  .hero-subtitle {
+    font-size: clamp(0.95rem, 3.5vw, 1.25rem);
+    opacity: 0.92;
+    max-width: 650px;
+    margin: 0 auto 2.2rem;
+    font-weight: 400;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-bright) 100%);
+    color: #fff;
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    box-shadow: 0 10px 30px rgba(201, 158, 76, 0.4);
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 48px;
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+  }
+
+  .btn-secondary {
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(12px);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .trust-strip {
+    display: flex;
+    justify-content: center;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    opacity: 0.88;
+  }
+
+  .trust-item svg {
+    width: 18px;
+    height: 18px;
+    fill: var(--gold-bright);
+  }
+
+  /* Letreiro Marquee */
+  .marquee-section {
+    background-color: var(--ink);
+    color: var(--paper);
+    padding: 0.8rem 0;
+    overflow: hidden;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .marquee-content {
+    display: flex;
+    white-space: nowrap;
+    animation: marqueeScroll 22s linear infinite;
+    gap: 2rem;
+  }
+
+  .marquee-item {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    color: var(--paper-dim);
+  }
+
+  .marquee-item span {
+    color: var(--gold-bright);
+  }
+
+  /* Diferenciais */
+  .features-bar {
+    background-color: #fff;
+    border-bottom: 1px solid var(--line);
+    padding: 2.5rem 1.2rem;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .features-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .feature-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.8rem;
+    border-radius: 12px;
+  }
+
+  .feature-icon {
+    width: 48px;
+    height: 48px;
+    background-color: var(--paper-dim);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .feature-text h4 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .feature-text p {
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+  }
+
+  /* História / Sobre */
+  .about-section {
+    padding: 4rem 1.2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .about-card {
+    background: #fff;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    padding: 2.2rem 1.5rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    align-items: center;
+    box-shadow: var(--shadow-sm);
+  }
+
+  @media (min-width: 850px) {
+    .about-card {
+      grid-template-columns: 1fr 1fr;
+      padding: 3.5rem 3rem;
+    }
+  }
+
+  .about-text h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    line-height: 1.25;
+  }
+
+  .about-text p {
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+  }
+
+  .about-highlights {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    margin-top: 1.5rem;
+  }
+
+  .about-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    font-size: 0.9rem;
+  }
+
+  .about-item-check {
+    width: 20px;
+    height: 20px;
+    background: var(--gold-light);
+    color: var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 0.75rem;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  .about-badge-card {
+    background: linear-gradient(135deg, var(--paper-dim) 0%, #e6dec9 100%);
+    border-radius: var(--radius);
+    padding: 2rem 1.5rem;
+    text-align: center;
+    border: 1px solid var(--line);
+  }
+
+  .about-badge-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 1rem;
+    background: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+  }
+
+  /* Estatísticas */
+  .stats-section {
+    background-color: var(--ink);
+    color: var(--paper);
+    padding: 3.5rem 1.2rem;
+  }
+
+  .stats-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.8rem;
+    text-align: center;
+  }
+
+  @media (min-width: 768px) {
+    .stats-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+
+  .stat-number {
+    font-family: 'Fraunces', serif;
+    font-size: 2.4rem;
+    font-weight: 600;
+    color: var(--gold-bright);
+    margin-bottom: 0.2rem;
+  }
+
+  .stat-label {
+    font-size: 0.8rem;
+    color: var(--paper-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* Espaço Físico */
+  .experience-section {
+    padding: 3rem 1.2rem 1rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .experience-card {
+    background: linear-gradient(135deg, var(--paper-dim) 0%, #e6dec9 100%);
+    border-radius: var(--radius);
+    padding: 2.2rem 1.5rem;
+    border: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .experience-card {
+      flex-direction: row;
+      text-align: left;
+      padding: 3.5rem 2.5rem;
+      justify-content: space-between;
+    }
+  }
+
+  .experience-title {
+    font-family: 'Fraunces', serif;
+    font-size: 1.8rem;
+    color: var(--ink);
+    margin-bottom: 0.8rem;
+    line-height: 1.2;
+  }
+
+  /* Seções Genéricas */
+  .section {
+    padding: 4rem 1.2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 2.5rem;
+  }
+
+  .section-subtitle-tag {
+    color: var(--gold);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.4rem;
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: 1.9rem;
+    color: var(--ink);
+    margin-bottom: 0.6rem;
+  }
+
+  .section-desc {
+    color: var(--ink-soft);
+    font-size: 0.92rem;
+  }
+
+  /* Vitrine de Produtos */
+  .grid-products {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 580px) {
+    .grid-products { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (min-width: 992px) {
+    .grid-products { grid-template-columns: repeat(4, 1fr); }
+  }
+
+  .product-card {
+    background: #fff;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .product-thumb-icon {
+    height: 180px;
+    background: linear-gradient(135deg, var(--paper-dim) 0%, #e8dfc8 100%);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+  }
+
+  .product-thumb-icon svg {
+    width: 56px;
+    height: 56px;
+    opacity: 0.85;
+  }
+
+  .product-info {
+    padding: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+
+  .product-title {
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem;
+    margin: 0.2rem 0 0.6rem;
+  }
+
+  .btn-card-wa {
+    color: var(--paper);
+    background: var(--ink);
+    padding: 0.75rem 1rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-block;
+    width: 100%;
+    text-align: center;
+    min-height: 44px;
+    line-height: 1.6;
+  }
+
+  /* Guia em 4 Passos */
+  .steps-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+
+  @media (min-width: 580px) {
+    .steps-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (min-width: 992px) {
+    .steps-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+
+  .step-card {
+    background: #fff;
+    padding: 1.8rem 1.4rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+  }
+
+  .step-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    margin-bottom: 0.5rem;
+  }
+
+  /* Categorias */
+  .grid-categories {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+
+  @media (min-width: 580px) {
+    .grid-categories { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (min-width: 992px) {
+    .grid-categories { grid-template-columns: repeat(4, 1fr); }
+  }
+
+  .category-card {
+    background-color: var(--paper-dim);
+    border-radius: var(--radius);
+    padding: 1.8rem 1.2rem;
+    text-align: center;
+    border: 1px solid var(--line);
+  }
+
+  /* Carrossel de Depoimentos */
+  .carousel-wrapper {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+
+  .carousel-container {
+    overflow: hidden;
+    position: relative;
+    border-radius: var(--radius);
+    background: #fff;
+    border: 1px solid var(--line);
+    padding: 2.2rem 1.5rem;
+    text-align: center;
+  }
+
+  .testimonial-slide {
+    display: none;
+    animation: fadeInSlide 0.5s ease-in-out;
+  }
+
+  .testimonial-slide.active {
+    display: block;
+  }
+
+  .testimonial-quote {
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+
+  /* Localização */
+  .location-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 2rem 1.5rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    box-shadow: var(--shadow-sm);
+  }
+
+  @media (min-width: 850px) {
+    .location-card {
+      grid-template-columns: 1fr 1fr;
+      padding: 3rem;
+    }
+  }
+
+  .location-details {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 1.2rem;
+  }
+
+  .location-map-box {
+    background: linear-gradient(135deg, var(--paper-dim) 0%, #e6dec9 100%);
+    border-radius: 12px;
+    padding: 2rem 1.2rem;
+    text-align: center;
+    border: 1px solid var(--line);
+  }
+
+  /* FAQ */
+  .faq-container {
+    max-width: 750px;
+    margin: 0 auto;
+  }
+
+  .faq-item {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin-bottom: 0.8rem;
+    overflow: hidden;
+  }
+
+  .faq-question {
+    width: 100%;
+    padding: 1rem 1.2rem;
+    text-align: left;
+    background: none;
+    border: none;
+    font-family: 'Fraunces', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .faq-answer {
+    padding: 0 1.2rem 1rem;
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+    display: none;
+  }
+
+  .faq-item.active .faq-answer {
+    display: block;
+  }
+
+  /* Formulário de Atendimento */
+  .contact-box {
+    background-color: #fff;
+    border-radius: var(--radius);
+    padding: 2rem 1.2rem;
+    max-width: 650px;
+    margin: 0 auto;
+    border: 1px solid var(--line);
+  }
+
+  @media (min-width: 580px) {
+    .contact-box { padding: 3rem; }
+  }
+
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%;
+    padding: 0.85rem 0.9rem;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    font-family: inherit;
+    font-size: 0.95rem;
+  }
+
+  .btn-submit {
+    width: 100%;
+    padding: 1rem;
+    background: linear-gradient(135deg, var(--ink) 0%, #3a3224 100%);
+    color: var(--paper);
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    min-height: 48px;
+    cursor: pointer;
+  }
+
+  /* Botão Flutuante do WhatsApp */
+  .whatsapp-float {
+    position: fixed;
+    bottom: 80px;
+    right: 20px;
+    background-color: #25d366;
+    color: white;
+    width: 54px;
+    height: 54px;
+    border-radius: 50px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4);
+    z-index: 998;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    animation: pulse-wa 2s infinite;
+  }
+
+  @media (min-width: 769px) {
+    .whatsapp-float { bottom: 25px; right: 25px; width: 60px; height: 60px; }
+  }
+
+  /* Barra Fixa Inferior Mobile (Mobile Bottom Bar) */
+  .mobile-bottom-bar {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(247, 243, 233, 0.96);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--line);
+    z-index: 997;
+    padding: 0.6rem 1rem;
+    gap: 0.8rem;
+  }
+
+  @media (min-width: 769px) {
+    .mobile-bottom-bar { display: none; }
+  }
+
+  .btn-bottom-bar {
+    flex: 1;
+    padding: 0.7rem;
+    border-radius: 50px;
+    text-align: center;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+  }
+
+  .btn-bottom-bar.primary {
+    background: var(--gold);
+    color: #fff;
+  }
+
+  .btn-bottom-bar.dark {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 2.5rem 1.2rem 1.5rem;
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+    background-color: #f0ebd9;
+  }
+
+  /* Breakpoints Mobile */
+  @media (max-width: 768px) {
+    .nav-links, .btn-wa { display: none; }
+    .mobile-menu-btn { display: block; }
+    .trust-strip { flex-direction: column; align-items: center; }
+  }
+
+  /* Keyframes */
+  @keyframes marqueeScroll {
+    0% { transform: translateX(0%); }
+    100% { transform: translateX(-50%); }
+  }
+
+  @keyframes shine {
+    to { background-position: 200% center; }
+  }
+
+  @keyframes pulse {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(34, 197, 94, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+  }
+
+  @keyframes pulse-wa {
+    0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6); }
+    70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+  }
+
+  @keyframes fadeInSlideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeInSlide {
+    from { opacity: 0; transform: translateX(15px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-container">
+    <a href="#" class="logo">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+      Bem Estar <span>VN</span>
+    </a>
+
+    <!-- Menu para Desktop -->
+    <ul class="nav-links scrollspy">
+      <li><a href="#sobre">Sobre Nós</a></li>
+      <li><a href="#destaques" class="active">Destaques</a></li>
+      <li><a href="#como-funciona">Como Funciona</a></li>
+      <li><a href="#depoimentos">Depoimentos</a></li>
+      <li><a href="#localizacao">Loja Física</a></li>
+      <li><a href="#atendimento">Atendimento</a></li>
+    </ul>
+
+    <a href="https://wa.me/message/JMKDPNV4QZTTE1" class="btn-wa" target="_blank">
+      <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.572-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+      Falar no WhatsApp
+    </a>
+
+    <!-- Botão de Menu para Telemóvel -->
+    <button class="mobile-menu-btn" id="mobileMenuToggle" aria-label="Abrir Menu">☰</button>
+  </div>
+
+  <!-- Menu Retrátil para Telemóvel -->
+  <div class="mobile-nav" id="mobileNav">
+    <ul class="mobile-nav-links">
+      <li><a href="#sobre" onclick="closeMobileNav()">Sobre Nós</a></li>
+      <li><a href="#destaques" onclick="closeMobileNav()">Destaques</a></li>
+      <li><a href="#como-funciona" onclick="closeMobileNav()">Como Funciona</a></li>
+      <li><a href="#depoimentos" onclick="closeMobileNav()">Depoimentos</a></li>
+      <li><a href="#localizacao" onclick="closeMobileNav()">Loja Física</a></li>
+      <li><a href="#atendimento" onclick="closeMobileNav()">Atendimento</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- Seção Hero com Vídeo de Fundo -->
+<section class="hero-section">
+  <video class="hero-video" autoplay loop muted playsinline poster="">
+    <source src="https://i.imgur.com/zjoVw50.mp4" type="video/mp4">
+    Seu navegador não suporta vídeos em HTML5.
+  </video>
+  
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content reveal">
+    <div class="hero-badge">
+      <span class="pulse-dot"></span> Vermelho Novo · MG · Boutique Aberta
+    </div>
+    
+    <h1 class="hero-title">
+      Elegância para Realçar <br>
+      <span class="text-gold typewriter-word" id="typewriter">Sua Essência</span>
+    </h1>
+
+    <p class="hero-subtitle">Moda feminina contemporânea curada com carinho. Do estilo casual do dia a dia ao vestido de festa deslumbrante.</p>
+    
+    <div class="hero-actions">
+      <a href="https://wa.me/message/JMKDPNV4QZTTE1" target="_blank" class="btn-primary">
+        <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 1 10 10c0 5.52-4.48 10-10 10a9.96 9.96 0 0 1-5.02-1.35L2 22l1.37-4.94A9.96 9.96 0 0 1 2 12C2 6.48 6.48 2 12 2z"/></svg>
+        Ver Catálogo no WhatsApp
+      </a>
+      <a href="#destaques" class="btn-secondary">Explorar Coleção</a>
+    </div>
+
+    <div class="trust-strip">
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+        Atendimento VIP
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24"><path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm13.5-9l1.96 2.5H17V9.5h2.5zm-1 9c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+        Envio Rápido
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4V8h16v10zm-12-3h8v2H8z"/></svg>
+        Pagamento Facilitado
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Faixa Marquee -->
+<div class="marquee-section">
+  <div class="marquee-content">
+    <div class="marquee-item">MODA FESTA <span>★</span></div>
+    <div class="marquee-item">CASUAL CHIC <span>★</span></div>
+    <div class="marquee-item">VERMELHO NOVO - MG <span>★</span></div>
+    <div class="marquee-item">ATENDIMENTO CONSULTIVO <span>★</span></div>
+    <div class="marquee-item">LINHA FITNESS <span>★</span></div>
+    <div class="marquee-item">ELEGÂNCIA & BEM ESTAR <span>★</span></div>
+    <div class="marquee-item">MODA FESTA <span>★</span></div>
+    <div class="marquee-item">CASUAL CHIC <span>★</span></div>
+    <div class="marquee-item">VERMELHO NOVO - MG <span>★</span></div>
+    <div class="marquee-item">ATENDIMENTO CONSULTIVO <span>★</span></div>
+    <div class="marquee-item">LINHA FITNESS <span>★</span></div>
+    <div class="marquee-item">ELEGÂNCIA & BEM ESTAR <span>★</span></div>
+  </div>
+</div>
+
+<!-- Diferenciais -->
+<div class="features-bar">
+  <div class="features-grid">
+    <div class="feature-card reveal delay-1">
+      <div class="feature-icon">✨</div>
+      <div class="feature-text">
+        <h4>Tecidos Selecionados</h4>
+        <p>Conforto e durabilidade incomparáveis.</p>
+      </div>
+    </div>
+    <div class="feature-card reveal delay-2">
+      <div class="feature-icon">👗</div>
+      <div class="feature-text">
+        <h4>Consultoria de Imagem</h4>
+        <p>Ajudamos você a escolher o look perfeito.</p>
+      </div>
+    </div>
+    <div class="feature-card reveal delay-3">
+      <div class="feature-icon">🔄</div>
+      <div class="feature-text">
+        <h4>Troca Sem Complicação</h4>
+        <p>Sua satisfação é nossa prioridade.</p>
+      </div>
+    </div>
+    <div class="feature-card reveal delay-1">
+      <div class="feature-icon">💎</div>
+      <div class="feature-text">
+        <h4>Peças Exclusivas</h4>
+        <p>Poucas unidades por modelo para você brilhar.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Sobre -->
+<section id="sobre" class="about-section reveal">
+  <div class="about-card">
+    <div class="about-text">
+      <span class="section-subtitle-tag">Nossa História</span>
+      <h2>Mais que Vestir, uma Experiência de Autoestima</h2>
+      <p>A <strong>Bem Estar VN</strong> nasceu com a missão de trazer para Vermelho Novo e região uma curadoria refinada de moda feminina que une beleza, elegância e conforto em um só lugar.</p>
+
+      <div class="about-highlights">
+        <div class="about-item">
+          <div class="about-item-check">✓</div>
+          <div><strong>Atendimento Próximo:</strong> Escutamos seu estilo e ocasião para indicar o modelo exato.</div>
+        </div>
+        <div class="about-item">
+          <div class="about-item-check">✓</div>
+          <div><strong>Modelagem Inclusiva:</strong> Peças pensadas para valorizar do tamanho P ao GG.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-badge-card">
+      <div class="about-badge-icon">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      </div>
+      <h3 style="font-family: 'Fraunces', serif; font-size: 1.3rem; margin-bottom: 0.4rem;">Sua Satisfação Em Primeiro Lugar</h3>
+      <p style="font-size: 0.85rem; color: var(--ink-soft);">Proporcionando momentos únicos de beleza para as mulheres de Vermelho Novo e toda região.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Estatísticas -->
+<section class="stats-section reveal">
+  <div class="stats-grid">
+    <div>
+      <div class="stat-number" data-target="1500">+0</div>
+      <div class="stat-label">Clientes Satisfeitas</div>
+    </div>
+    <div>
+      <div class="stat-number" data-target="99">0%</div>
+      <div class="stat-label">Avaliações Positivas</div>
+    </div>
+    <div>
+      <div class="stat-number" data-target="500">+0</div>
+      <div class="stat-label">Looks de Festa Entregues</div>
+    </div>
+    <div>
+      <div class="stat-number" data-target="100">0%</div>
+      <div class="stat-label">Dedicação ao Seu Estilo</div>
+    </div>
+  </div>
+</section>
+
+<!-- Espaço Físico -->
+<div class="experience-section reveal">
+  <div class="experience-card">
+    <div class="experience-content">
+      <span class="experience-tag">Atendimento Presencial & Online</span>
+      <h2 class="experience-title">Uma Experiência de Moda Feita Especialmente para Você</h2>
+      <p style="color: var(--ink-soft); font-size: 0.95rem; margin-bottom: 1rem;">Venha conhecer nosso espaço em Vermelho Novo ou solicite um atendimento privativo pelo WhatsApp.</p>
+      <a href="https://wa.me/message/JMKDPNV4QZTTE1" target="_blank" class="btn-primary" style="max-width: 100%;">Falar com uma Consultora</a>
+    </div>
+  </div>
+</div>
+
+<!-- Vitrine de Destaques -->
+<section id="destaques" class="section">
+  <div class="section-header reveal">
+    <span class="section-subtitle-tag">Tendências da Estação</span>
+    <h2 class="section-title">Nossas Linhas em Destaque</h2>
+    <p class="section-desc">Conheça os estilos principais disponíveis no nosso acervo.</p>
+  </div>
+
+  <div class="grid-products">
+    <div class="product-card reveal delay-1">
+      <div class="product-thumb-icon">
+        <span class="product-badge gold">Exclusivo</span>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L9 7l3 2 3-2-3-5zm-3 6l-4 3 3 13h8l3-13-4-3-3 2-3-2z"/></svg>
+      </div>
+      <div class="product-info">
+        <span class="product-category">Moda Festa</span>
+        <h3 class="product-title">Vestidos de Gala e Madrinha</h3>
+        <p style="font-size: 0.82rem; color: var(--ink-soft); margin-bottom: 0.8rem;">Peças com tecidos nobres e caimento impecável.</p>
+        <a href="https://wa.me/message/JMKDPNV4QZTTE1" target="_blank" class="btn-card-wa">Consultar Modelos</a>
+      </div>
+    </div>
+
+    <div class="product-card reveal delay-2">
+      <div class="product-thumb-icon">
+        <span class="product-badge">Atemporal</span>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L4 5v14l8 3 8-3V5l-8-3zm0 2.2l5.5 2.1v10.4L12 18.8l-5.5-2.1V6.3L12 4.2z"/></svg>
+      </div>
+      <div class="product-info">
+        <span class="product-category">Casual Chic</span>
+        <h3 class="product-title">Conjuntos & Alfaiataria</h3>
+        <p style="font-size: 0.82rem; color: var(--ink-soft); margin-bottom: 0.8rem;">Blazers e conjuntos elegantes para o trabalho.</p>
+        <a href="https://wa.me/message/JMKDPNV4QZTTE1" target="_blank" class="btn-card-wa">Consultar Modelos</a>
+      </div>
+    </div>
+
+    <div class="product-card reveal delay-3">
+      <div class="product-thumb-icon">
+        <span class="product-badge gold">Conforto</span>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM9.8 8.9L7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3C14.8 12 16.8 13 19 13v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7z"/></svg>
+      </div>
+      <div class="product-info">
+        <span class="product-category">Fitness & Wellness</span>
+        <h3 class="product-title">Linha Fitness Seamless</h3>
+        <p style="font-size: 0.82rem; color: var(--ink-soft); margin-bottom: 0.8rem;">Conjuntos de treino com alta tecnologia e conforto.</p>
+        <a href="https://wa.me/message/JMKDPNV4QZTTE1" target="_blank" class="btn-card-wa">Consultar Modelos</a>
+      </div>
+    </div>
+
+    <div class="product-card reveal delay-1">
+      <div class="product-thumb-icon">
+        <span class="product-badge">Detalhes</span>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 6h-2c0-2.21-1.79-4-4-4S8 3.79 8 6H6c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-6-2c1.1 0 2 .9 2 2h-4c0-1.1.9-2 2-2zm6 16H6V8h2v2c0 .55.45 1 1 1s1-.45 1-1V8h4v2c0 .55.45 1 1 1s1-.45 1-1V8h2v12z"/></svg>
+      </div>
+      <div class="product-info">
+        <span class="product-category">Acessórios</span>
+        <h3 class="product-title">Bolsas, Cintos & Acessórios</h3>
+        <p style="font-size: 0.82rem; color: var(--ink-soft); margin-bottom: 0.8rem;">Toque final de sofisticação para o seu visual.</p>
+        <a href="https://wa.me/message/JMKDPNV4QZTTE1" target="_blank" class="btn-card-wa">Consultar Modelos</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Guia Passo a Passo -->
+<section id="como-funciona" class="section">
+  <div class="section-header reveal">
+    <span class="section-subtitle-tag">Simples & Prático</span>
+    <h2 class="section-title">Como Funciona Nossa Consultoria</h2>
+    <p class="section-desc">Passo a passo para você escolher seu look dos sonhos sem complicação.</p>
+  </div>
+
+  <div class="steps-grid">
+    <div class="step-card reveal delay-1">
+      <div class="step-num">01</div>
+      <h3>Defina Seu Estilo</h3>
+      <p>Escolha a ocasião: um evento de gala, casamento, look de trabalho ou linha fitness.</p>
+    </div>
+
+    <div class="step-card reveal delay-2">
+      <div class="step-num">02</div>
+      <h3>Fale Conosco</h3>
+      <p>Envie uma mensagem pelo WhatsApp informando suas preferências de tamanho e estilo.</p>
+    </div>
+
+    <div class="step-card reveal delay-3">
+      <div class="step-num">03</div>
+      <h3>Receba Sugestões</h3>
+      <p>Nossa equipe seleciona fotos e opções personalizadas que combinam com você.</p>
+    </div>
+
+    <div class="step-card reveal delay-1">
+      <div class="step-num">04</div>
+      <h3>Receba com Comodidade</h3>
+      <p>Entregamos em Vermelho Novo e região no mesmo dia ou enviamos com rapidez.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Coleções -->
+<section id="colecoes" class="section reveal" style="background: var(--paper-dim); border-radius: var(--radius);">
+  <div class="section-header">
+    <span class="section-subtitle-tag">Para Todas as Ocasiões</span>
+    <h2 class="section-title">Nossas Coleções</h2>
+    <p class="section-desc">Encontre a peça perfeita para o momento certo.</p>
+  </div>
+
+  <div class="grid-categories">
+    <div class="category-card">
+      <h3>Moda Festa</h3>
+      <p>Vestidos refinados para casamentos, formaturas e momentos marcantes.</p>
+    </div>
+    <div class="category-card">
+      <h3>Casual Chic</h3>
+      <p>Peças confortáveis e versáteis para o seu dia a dia com um toque elegante.</p>
+    </div>
+    <div class="category-card">
+      <h3>Fitness & Wellness</h3>
+      <p>Roupas de alta performance e conforto para o seu treino diário.</p>
+    </div>
+    <div class="category-card">
+      <h3>Acessórios</h3>
+      <p>Cintos, bolsas e detalhes que transformam e completam o visual.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Depoimentos -->
+<section id="depoimentos" class="section">
+  <div class="section-header reveal">
+    <span class="section-subtitle-tag">Quem Compra, Ama</span>
+    <h2 class="section-title">Depoimentos das Nossas Clientes</h2>
+    <p class="section-desc">A satisfação de quem veste a marca Bem Estar VN em Vermelho Novo e região.</p>
+  </div>
+
+  <div class="carousel-wrapper reveal delay-1">
+    <div class="carousel-container">
+      <div class="testimonial-slide active">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-quote">"A curadoria de peças é simplesmente perfeita! Encontrei meu vestido de madrinha em cima da hora e o atendimento no WhatsApp foi de extrema gentileza. Recomendo demais!"</p>
+        <div class="testimonial-author">
+          <h5>Juliana Martins</h5>
+          <span>Vermelho Novo · MG</span>
+        </div>
+      </div>
+
+      <div class="testimonial-slide">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-quote">"As roupas têm um caimento impecável e o tecido é nitidamente de altíssima qualidade. O atendimento consultivo faz toda a diferença para quem tem dúvidas do que vestir!"</p>
+        <div class="testimonial-author">
+          <h5>Camila Silva</h5>
+          <span>Caratinga · MG</span>
+        </div>
+      </div>
+
+      <div class="testimonial-slide">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-quote">"Sou cliente fiel! A linha casual é maravilhosa para o trabalho e a entrega na minha casa foi super rápida. Nota 10!"</p>
+        <div class="testimonial-author">
+          <h5>Renata Fernandes</h5>
+          <span>Manhuaçu · MG</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="carousel-controls">
+      <button class="carousel-btn" id="prevSlide" aria-label="Depoimento Anterior">❮</button>
+      <div class="carousel-dots" id="dotsContainer">
+        <span class="dot active" data-index="0"></span>
+        <span class="dot" data-index="1"></span>
+        <span class="dot" data-index="2"></span>
+      </div>
+      <button class="carousel-btn" id="nextSlide" aria-label="Próximo Depoimento">❯</button>
+    </div>
+  </div>
+</section>
+
+<!-- Loja Física -->
+<section id="localizacao" class="section reveal">
+  <div class="location-card">
+    <div class="location-info">
+      <span class="section-subtitle-tag">Venha nos Visitar</span>
+      <h3>Nossa Boutique Física</h3>
+      <p style="color: var(--ink-soft); font-size: 0.9rem;">Um ambiente aconchegante preparado para você provar seus looks com tranquilidade no centro de Vermelho Novo.</p>
+      
+      <ul class="location-details">
+        <li>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          <strong>Endereço:</strong> Vermelho Novo — Minas Gerais
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+          <strong>Atendimento:</strong> Seg. a Sáb. das 09h às 18h
+        </li>
+      </ul>
+    </div>
+
+    <div class="location-map-box">
+      <h4 style="font-family: 'Fraunces', serif; font-size: 1.2rem; margin-bottom: 0.4rem;">Atendimento Personalizado</h4>
+      <p style="font-size: 0.85rem; color: var(--ink-soft); margin-bottom: 1.2rem;">Prefere ser atendida em horário exclusivo?</p>
+      <a href="https://wa.me/message/JMKDPNV4QZTTE1" target="_blank" class="btn-primary" style="font-size: 0.85rem; padding: 0.8rem 1.2rem;">Agendar Horário VIP</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section">
+  <div class="section-header reveal">
+    <span class="section-subtitle-tag">Tire Suas Dúvidas</span>
+    <h2 class="section-title">Perguntas Frequentes</h2>
+  </div>
+
+  <div class="faq-container reveal delay-1">
+    <div class="faq-item">
+      <button class="faq-question">
+        Como funciona a entrega para Vermelho Novo e região?
+        <span>▼</span>
+      </button>
+      <div class="faq-answer">
+        Entregamos diretamente na sua residência em Vermelho Novo no mesmo dia! Para cidades vizinhas, enviamos via motoboy ou Correios com rápida entrega.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">
+        Quais as formas de pagamento aceitas?
+        <span>▼</span>
+      </button>
+      <div class="faq-answer">
+        Aceitamos Cartão de Crédito com parcelamento, PIX e dinheiro.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">
+        Se a roupa não servir, posso trocar?
+        <span>▼</span>
+      </button>
+      <div class="faq-answer">
+        Sim! Garantimos a troca rápida e sem complicações em até 7 dias após o recebimento, desde que a peça esteja com etiqueta.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Formulário de Atendimento Personalizado -->
+<section id="atendimento" class="section">
+  <div class="section-header reveal">
+    <span class="section-subtitle-tag">Atendimento Exclusivo</span>
+    <h2 class="section-title">Monte Seu Look Com Nossas Consultoras</h2>
+  </div>
+
+  <div class="contact-box reveal delay-1">
+    <form id="styleForm">
+      <div class="form-group">
+        <label for="fname">Seu Nome Completo</label>
+        <input type="text" id="fname" required placeholder="Ex: Maria Silva">
+      </div>
+      <div class="form-group">
+        <label for="focc">Qual a Ocasião Desejada?</label>
+        <select id="focc">
+          <option value="Evento / Festa de Gala">Evento / Festa de Gala</option>
+          <option value="Casamento / Formatura">Casamento / Formatura</option>
+          <option value="Trabalho e Dia a Dia">Dia a Dia / Trabalho</option>
+          <option value="Look Fitness">Fitness / Academia</option>
+          <option value="Presente Especial">Presente Especial</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="fmsg">Sua Mensagem ou Tamanho (opcional)</label>
+        <textarea id="fmsg" rows="3" placeholder="Ex: Preciso de um vestido tamanho M para este sábado..."></textarea>
+      </div>
+      <button type="submit" class="btn-submit">Enviar Pedido via WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+<!-- Botão Flutuante do WhatsApp -->
+<a href="https://wa.me/message/JMKDPNV4QZTTE1" class="whatsapp-float" target="_blank" title="Falar no WhatsApp da Bem Estar VN">
+  <svg width="28" height="28" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.572-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+</a>
+
+<!-- Barra Fixa Inferior Mobile -->
+<div class="mobile-bottom-bar">
+  <a href="https://wa.me/message/JMKDPNV4QZTTE1" target="_blank" class="btn-bottom-bar primary">
+    💬 Atendimento WhatsApp
+  </a>
+  <a href="#destaques" class="btn-bottom-bar dark">
+    ✨ Coleções
+  </a>
+</div>
+
+<footer>
+  <p>&copy; 2026 Bem Estar VN. Todos os direitos reservados. Boutique de Moda Feminina em Vermelho Novo - MG.</p>
+</footer>
+
+<script>
+  // 1. Menu Mobile Toggle
+  const mobileMenuBtn = document.getElementById('mobileMenuToggle');
+  const mobileNav = document.getElementById('mobileNav');
+
+  mobileMenuBtn.addEventListener('click', () => {
+    mobileNav.classList.toggle('open');
+    mobileMenuBtn.textContent = mobileNav.classList.contains('open') ? '✕' : '☰';
+  });
+
+  function closeMobileNav() {
+    mobileNav.classList.remove('open');
+    mobileMenuBtn.textContent = '☰';
+  }
+
+  // 2. Efeito de Digitação Alternada
+  const words = ["Sua Essência", "Seu Estilo", "Sua Confiança", "Seu Bem-Estar"];
+  let wordIndex = 0;
+  let charIndex = 0;
+  let isDeleting = false;
+  const typewriterEl = document.getElementById('typewriter');
+
+  function typeEffect() {
+    const currentWord = words[wordIndex];
+    if (isDeleting) {
+      typewriterEl.textContent = currentWord.substring(0, charIndex - 1);
+      charIndex--;
+    } else {
+      typewriterEl.textContent = currentWord.substring(0, charIndex + 1);
+      charIndex++;
+    }
+
+    let typeSpeed = isDeleting ? 60 : 120;
+
+    if (!isDeleting && charIndex === currentWord.length) {
+      typeSpeed = 2200;
+      isDeleting = true;
+    } else if (isDeleting && charIndex === 0) {
+      isDeleting = false;
+      wordIndex = (wordIndex + 1) % words.length;
+      typeSpeed = 500;
+    }
+
+    setTimeout(typeEffect, typeSpeed);
+  }
+  typeEffect();
+
+  // 3. Animação Scroll Reveal
+  const revealElements = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('active');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  revealElements.forEach(el => revealObserver.observe(el));
+
+  // 4. Contadores Numéricos Animados
+  const statNumbers = document.querySelectorAll('.stat-number');
+  let statsAnimated = false;
+
+  const statsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !statsAnimated) {
+        statsAnimated = true;
+        statNumbers.forEach(num => {
+          const target = parseInt(num.dataset.target);
+          let count = 0;
+          const duration = 2000;
+          const stepTime = Math.abs(Math.floor(duration / target));
+
+          const timer = setInterval(() => {
+            count += Math.ceil(target / 40);
+            if (count >= target) {
+              count = target;
+              clearInterval(timer);
+            }
+            num.textContent = (target === 99 || target === 100 ? `${count}%` : `+${count}`);
+          }, stepTime > 30 ? stepTime : 30);
+        });
+      }
+    });
+  }, { threshold: 0.2 });
+
+  const statsSection = document.querySelector('.stats-section');
+  if (statsSection) statsObserver.observe(statsSection);
+
+  // 5. Carrossel de Depoimentos Interativo
+  let currentSlide = 0;
+  const slides = document.querySelectorAll('.testimonial-slide');
+  const dots = document.querySelectorAll('.dot');
+  let carouselTimer;
+
+  function showSlide(index) {
+    slides.forEach(slide => slide.classList.remove('active'));
+    dots.forEach(dot => dot.classList.remove('active'));
+    
+    currentSlide = (index + slides.length) % slides.length;
+    slides[currentSlide].classList.add('active');
+    dots[currentSlide].classList.add('active');
+  }
+
+  function nextSlide() {
+    showSlide(currentSlide + 1);
+  }
+
+  function prevSlide() {
+    showSlide(currentSlide - 1);
+  }
+
+  function startAutoplay() {
+    carouselTimer = setInterval(nextSlide, 5000);
+  }
+
+  function resetAutoplay() {
+    clearInterval(carouselTimer);
+    startAutoplay();
+  }
+
+  document.getElementById('nextSlide').addEventListener('click', () => {
+    nextSlide();
+    resetAutoplay();
+  });
+
+  document.getElementById('prevSlide').addEventListener('click', () => {
+    prevSlide();
+    resetAutoplay();
+  });
+
+  dots.forEach(dot => {
+    dot.addEventListener('click', (e) => {
+      const idx = parseInt(e.target.dataset.index);
+      showSlide(idx);
+      resetAutoplay();
+    });
+  });
+
+  startAutoplay();
+
+  // 6. Acordeão de FAQ
+  document.querySelectorAll('.faq-question').forEach(button => {
+    button.addEventListener('click', () => {
+      const faqItem = button.parentElement;
+      faqItem.classList.toggle('active');
+    });
+  });
+
+  // 7. ScrollSpy
+  const spyLinks = document.querySelectorAll('.scrollspy a');
+  const spySections = Array.from(spyLinks).map(a => document.querySelector(a.getAttribute('href')));
+  const spyIO = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        const id = '#' + entry.target.id;
+        spyLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === id));
+      }
+    });
+  }, {rootMargin:'-30% 0px -30% 0px'});
+  spySections.forEach(s => { if(s) spyIO.observe(s); });
+
+  // 8. Envio do Formulário direcionando para o WhatsApp
+  document.getElementById('styleForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const name = document.getElementById('fname').value.trim();
+    const occ = document.getElementById('focc').value;
+    const msg = document.getElementById('fmsg').value.trim();
+    let text = `Oi! Me chamo ${name} e gostaria de consultoria de estilo para: ${occ}.`;
+    if(msg){ text += ` Detalhes: ${msg}`; }
+    const url = `https://wa.me/message/JMKDPNV4QZTTE1?text=${encodeURIComponent(text)}`;
+    window.open(url, '_blank');
+  });
+</script>
+</body>
+</html>
