@@ -878,43 +878,6 @@
     display: block;
   }
 
-  /* Formulário de Atendimento */
-  .contact-box {
-    background-color: #fff;
-    border-radius: var(--radius);
-    padding: 2rem 1.2rem;
-    max-width: 650px;
-    margin: 0 auto;
-    border: 1px solid var(--line);
-  }
-
-  @media (min-width: 580px) {
-    .contact-box { padding: 3rem; }
-  }
-
-  .form-group input, .form-group select, .form-group textarea {
-    width: 100%;
-    padding: 0.85rem 0.9rem;
-    border-radius: 8px;
-    border: 1px solid var(--line);
-    background: var(--paper);
-    font-family: inherit;
-    font-size: 0.95rem;
-  }
-
-  .btn-submit {
-    width: 100%;
-    padding: 1rem;
-    background: linear-gradient(135deg, var(--ink) 0%, #3a3224 100%);
-    color: var(--paper);
-    border: none;
-    border-radius: 8px;
-    font-weight: 600;
-    font-size: 0.95rem;
-    min-height: 48px;
-    cursor: pointer;
-  }
-
   /* Botão Flutuante do WhatsApp */
   .whatsapp-float {
     position: fixed;
@@ -1047,7 +1010,6 @@
       <li><a href="#como-funciona">Como Funciona</a></li>
       <li><a href="#depoimentos">Depoimentos</a></li>
       <li><a href="#localizacao">Loja Física</a></li>
-      <li><a href="#atendimento">Atendimento</a></li>
     </ul>
 
     <a href="https://wa.me/message/JMKDPNV4QZTTE1" class="btn-wa" target="_blank">
@@ -1067,7 +1029,6 @@
       <li><a href="#como-funciona" onclick="closeMobileNav()">Como Funciona</a></li>
       <li><a href="#depoimentos" onclick="closeMobileNav()">Depoimentos</a></li>
       <li><a href="#localizacao" onclick="closeMobileNav()">Loja Física</a></li>
-      <li><a href="#atendimento" onclick="closeMobileNav()">Atendimento</a></li>
     </ul>
   </div>
 </header>
@@ -1347,7 +1308,7 @@
     </div>
     <div class="category-card">
       <h3>Casual Chic</h3>
-      <p>Peças confortáveis e versáteis para o seu dia a dia com um toque elegante.</p>
+      <p>Peças confortáveis e versátiles para o seu dia a dia com um toque elegante.</p>
     </div>
     <div class="category-card">
       <h3>Fitness & Wellness</h3>
@@ -1475,38 +1436,6 @@
         Sim! Garantimos a troca rápida e sem complicações em até 7 dias após o recebimento, desde que a peça esteja com etiqueta.
       </div>
     </div>
-  </div>
-</section>
-
-<!-- Formulário de Atendimento Personalizado -->
-<section id="atendimento" class="section">
-  <div class="section-header reveal">
-    <span class="section-subtitle-tag">Atendimento Exclusivo</span>
-    <h2 class="section-title">Monte Seu Look Com Nossas Consultoras</h2>
-  </div>
-
-  <div class="contact-box reveal delay-1">
-    <form id="styleForm">
-      <div class="form-group">
-        <label for="fname">Seu Nome Completo</label>
-        <input type="text" id="fname" required placeholder="Ex: Maria Silva">
-      </div>
-      <div class="form-group">
-        <label for="focc">Qual a Ocasião Desejada?</label>
-        <select id="focc">
-          <option value="Evento / Festa de Gala">Evento / Festa de Gala</option>
-          <option value="Casamento / Formatura">Casamento / Formatura</option>
-          <option value="Trabalho e Dia a Dia">Dia a Dia / Trabalho</option>
-          <option value="Look Fitness">Fitness / Academia</option>
-          <option value="Presente Especial">Presente Especial</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label for="fmsg">Sua Mensagem ou Tamanho (opcional)</label>
-        <textarea id="fmsg" rows="3" placeholder="Ex: Preciso de um vestido tamanho M para este sábado..."></textarea>
-      </div>
-      <button type="submit" class="btn-submit">Enviar Pedido via WhatsApp</button>
-    </form>
   </div>
 </section>
 
@@ -1690,18 +1619,6 @@
     });
   }, {rootMargin:'-30% 0px -30% 0px'});
   spySections.forEach(s => { if(s) spyIO.observe(s); });
-
-  // 8. Envio do Formulário direcionando para o WhatsApp
-  document.getElementById('styleForm').addEventListener('submit', function(e){
-    e.preventDefault();
-    const name = document.getElementById('fname').value.trim();
-    const occ = document.getElementById('focc').value;
-    const msg = document.getElementById('fmsg').value.trim();
-    let text = `Oi! Me chamo ${name} e gostaria de consultoria de estilo para: ${occ}.`;
-    if(msg){ text += ` Detalhes: ${msg}`; }
-    const url = `https://wa.me/message/JMKDPNV4QZTTE1?text=${encodeURIComponent(text)}`;
-    window.open(url, '_blank');
-  });
 </script>
 </body>
 </html>
